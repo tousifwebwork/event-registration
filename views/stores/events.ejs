@@ -1,0 +1,266 @@
+<%- include('../partials/header') %>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-300">
+    
+    <!-- Include Navigation -->
+    <%- include('../partials/nav') %>
+    
+    <!-- Events Page Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Page Header -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-bold text-blue-600 dark:text-blue-400 mb-4">
+                Our Events
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                Join us for exciting workshops, seminars, and networking events focused on database management and web development.
+            </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex justify-center mb-12">
+            <div class="bg-white dark:bg-gray-800 rounded-lg p-1 shadow-md">
+                <button class="event-tab active px-6 py-2 rounded-md font-medium transition-all duration-200 bg-blue-600 text-white" data-tab="upcoming">
+                    Upcoming Events
+                </button>
+                <button class="event-tab px-6 py-2 rounded-md font-medium transition-all duration-200 text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400" data-tab="past">
+                    Past Events
+                </button>
+            </div>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div id="upcoming" class="event-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                
+                <!-- Event 1 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 h-48 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-4xl font-bold mb-2">15</div>
+                            <div class="text-lg">DEC 2025</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3">Advanced SQL Workshop</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Deep dive into advanced SQL techniques, optimization strategies, and complex query building for enterprise databases.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Online Event
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-6">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                                <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                            </svg>
+                            2:00 PM - 5:00 PM IST
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm font-medium">
+                                Free
+                            </span>
+                            <a href="/registration" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200">
+                              Register Now
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Event 2 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-600 h-48 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-4xl font-bold mb-2">22</div>
+                            <div class="text-lg">DEC 2025</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3">Node.js & Express Masterclass</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Learn to build scalable web applications with Node.js and Express framework. Includes hands-on coding sessions.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Mumbai, India
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-6">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                                <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                            </svg>
+                            10:00 AM - 4:00 PM IST
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-3 py-1 rounded-full text-sm font-medium">
+                                ₹499
+                            </span>
+                            <a href="/registration" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200">
+                                Register Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-600 h-48 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-4xl font-bold mb-2">05</div>
+                            <div class="text-lg">JAN 2026</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3">Database Security Summit</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Comprehensive session on database security best practices, encryption techniques, and threat prevention strategies.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Hybrid (Online + Offline)
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-6">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                                <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                            </svg>
+                            9:00 AM - 6:00 PM IST
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm font-medium">
+                                ₹999
+                            </span>
+                            <a href="/registration" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200">
+                                Register Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 4 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-500 to-orange-600 h-48 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-4xl font-bold mb-2">18</div>
+                            <div class="text-lg">JAN 2026</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3">Web Development Networking</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Connect with fellow developers, share experiences, and build professional relationships in the tech community.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Delhi, India
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-6">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                                <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                            </svg>
+                            6:00 PM - 9:00 PM IST
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-3 py-1 rounded-full text-sm font-medium">
+                                Free
+                            </span>
+                            <a href="/registration" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200">
+                                Register Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Past Events -->
+        <div id="past" class="event-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                
+                <!-- Past Event 1 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg opacity-75 overflow-hidden">
+                    <div class="bg-gradient-to-r from-gray-400 to-gray-600 h-48 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-4xl font-bold mb-2">28</div>
+                            <div class="text-lg">NOV 2025</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3">React & Redux Workshop</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Comprehensive workshop on React fundamentals and state management with Redux. Successfully completed with 150+ participants.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-6">
+                            <span class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 px-3 py-1 rounded-full text-sm font-medium">
+                                Completed
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Past Event 2 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg opacity-75 overflow-hidden">
+                    <div class="bg-gradient-to-r from-gray-400 to-gray-600 h-48 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-4xl font-bold mb-2">10</div>
+                            <div class="text-lg">NOV 2025</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3">Database Design Fundamentals</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Introduction to database design principles, normalization, and best practices. Great turnout with positive feedback.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-6">
+                            <span class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 px-3 py-1 rounded-full text-sm font-medium">
+                                Completed
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+    </main>
+
+    <!-- Include Footer -->
+    <%- include('../partials/footer') %>
+
+    <script>
+        // Event tab functionality
+        document.querySelectorAll('.event-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                document.querySelectorAll('.event-tab').forEach(t => {
+                    t.classList.remove('active', 'bg-blue-600', 'text-white');
+                    t.classList.add('text-gray-600', 'dark:text-gray-400');
+                });
+                
+                // Add active class to clicked tab
+                tab.classList.add('active', 'bg-blue-600', 'text-white');
+                tab.classList.remove('text-gray-600', 'dark:text-gray-400');
+                
+                // Hide all content
+                document.querySelectorAll('.event-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // Show selected content
+                document.getElementById(tab.dataset.tab).classList.remove('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>

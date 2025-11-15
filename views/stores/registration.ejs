@@ -1,0 +1,398 @@
+<%- include('../partials/header') %>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-300">
+    
+    <!-- Include Navigation -->
+    <%- include('../partials/nav') %>
+    
+    <!-- Registration Page Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Page Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold text-blue-600 dark:text-blue-400 mb-4">
+                Event Registration
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                Register for our upcoming events and workshops. Choose your event, select team size, and join us for an amazing learning experience!
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Event Registration Form -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6 text-center">
+                        Register for Event
+                    </h2>
+                    
+                    <form id="eventRegistrationForm" action="/registration" method="POST" class="space-y-6">
+                        <!-- Event Selection -->
+                        <div>
+                            <label for="eventName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                                Select Event *
+                            </label>
+                            <div class="grid grid-cols-1 gap-3">
+                                <label class="flex items-center p-4 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 cursor-pointer transition-colors">
+                                    <input type="radio" name="eventName" value="advanced-sql-workshop" class="text-blue-600 focus:ring-blue-500" required>
+                                    <div class="ml-3">
+                                        <div class="font-medium text-gray-900 dark:text-gray-100">Advanced SQL Workshop</div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-400">Dec 15, 2025 • 2:00 PM - 5:00 PM • Free</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-4 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 cursor-pointer transition-colors">
+                                    <input type="radio" name="eventName" value="nodejs-express-masterclass" class="text-blue-600 focus:ring-blue-500">
+                                    <div class="ml-3">
+                                        <div class="font-medium text-gray-900 dark:text-gray-100">Node.js & Express Masterclass</div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-400">Dec 22, 2025 • 10:00 AM - 4:00 PM • ₹499</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-4 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-900/20 cursor-pointer transition-colors">
+                                    <input type="radio" name="eventName" value="database-security-summit" class="text-blue-600 focus:ring-blue-500">
+                                    <div class="ml-3">
+                                        <div class="font-medium text-gray-900 dark:text-gray-100">Database Security Summit</div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-400">Jan 05, 2026 • 9:00 AM - 6:00 PM • ₹999</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-4 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer transition-colors">
+                                    <input type="radio" name="eventName" value="web-development-networking" class="text-blue-600 focus:ring-blue-500">
+                                    <div class="ml-3">
+                                        <div class="font-medium text-gray-900 dark:text-gray-100">Web Development Networking</div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-400">Jan 18, 2026 • 6:00 PM - 9:00 PM • Free</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Team Size Selection -->
+                        <div>
+                            <label for="teamSize" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                                Registration Type *
+                            </label>
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 ">
+                                <label class="flex flex-col  items-center p-4 border-2 border-gray-300 dark:border-gray-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 cursor-pointer transition-all duration-200 team-option">
+                                    <input type="radio" name="teamSize" value="1" class="sr-only" required>
+                                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-2">
+                                        <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm font-medium">Individual</span>
+                                    <span class="text-xs text-gray-500 ml-2">Solo Registration</span>
+                                </label>
+                                <label class="flex flex-col items-center p-4 border-2 border-gray-300 dark:border-gray-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 cursor-pointer transition-all duration-200 team-option">
+                                    <input type="radio" name="teamSize" value="2" class="sr-only">
+                                    <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mb-2">
+                                        <span class="text-lg font-bold text-green-600 dark:text-green-400">2</span>
+                                    </div>
+                                    <span class="text-sm font-medium">Pair</span>
+                                    <span class="text-xs text-gray-500">2 Members</span>
+                                </label>
+                                <label class="flex flex-col items-center p-4 border-2 border-gray-300 dark:border-gray-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 cursor-pointer transition-all duration-200 team-option">
+                                    <input type="radio" name="teamSize" value="3" class="sr-only">
+                                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mb-2">
+                                        <span class="text-lg font-bold text-purple-600 dark:text-purple-400">3</span>
+                                    </div>
+                                    <span class="text-sm font-medium">Small Team</span>
+                                    <span class="text-xs text-gray-500">3 Members</span>
+                                </label>
+                                <label class="flex flex-col items-center p-4 border-2 border-gray-300 dark:border-gray-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 cursor-pointer transition-all duration-200 team-option">
+                                    <input type="radio" name="teamSize" value="4" class="sr-only">
+                                    <div class="w-12 h-12 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mb-2">
+                                        <span class="text-lg font-bold text-red-600 dark:text-red-400">4</span>
+                                    </div>
+                                    <span class="text-sm font-medium">Full Team</span>
+                                    <span class="text-xs text-gray-500">4 Members</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Team Leader Information -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="leaderName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Team Leader Name *
+                                </label>
+                                <input type="text" id="leaderName" name="leaderName" required 
+                                       class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 transition-colors duration-200"
+                                       placeholder="Enter team leader name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Email Address *
+                                </label>
+                                <input type="email" id="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 transition-colors duration-200"
+                                       placeholder="leader@example.com">
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Contact Number *
+                            </label>
+                            <input type="tel" id="phone" name="phone" required
+                                   class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 transition-colors duration-200"
+                                   placeholder="+91 9876543210">
+                        </div>
+
+                        <!-- Team Members (Dynamic based on team size) -->
+                        <div id="teamMembersSection" class="hidden">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                                Team Members
+                            </label>
+                            <div id="teamMembersList" class="space-y-3">
+                                <!-- Dynamic team member inputs will be added here -->
+                            </div>
+                        </div>
+
+                        <!-- Organization/Institution -->
+                        <div>
+                            <label for="organization" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Institution
+                            </label>
+                            <input type="text" id="organization" name="organization"
+                                   class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 transition-colors duration-200"
+                                   placeholder="Company/College name (Optional)">
+                        </div>
+
+                       
+
+                        <!-- Terms and Conditions -->
+                        <div class="flex items-start">
+                            <input type="checkbox" id="terms" name="terms" required class="mt-1 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                            <label for="terms" class="ml-3 text-sm text-gray-700 dark:text-gray-300">
+                                I agree to the event terms and conditions, and understand the cancellation policy *
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="space-y-4">
+                            <div id="priceDisplay" class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg hidden">
+                                <span class="text-lg font-semibold text-gray-800 dark:text-gray-200">Registration Fee: </span>
+                                <span id="totalPrice" class="text-2xl font-bold text-blue-600 dark:text-blue-400">₹0</span>
+                            </div>
+                            
+                            <button type="submit" 
+                                    class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 transform hover:scale-105 shadow-lg">
+                                Register for Event
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Contact Support -->
+                    <div class="mt-6 text-center">
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Need help with registration? 
+                            <a href="mailto:tousifwebwork@gmail.com" class="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+                                Contact Support
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Benefits Section -->
+                <div class="space-y-8">
+                    <div class="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6">
+                            Why Join Us?
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-blue-600 rounded-full p-2 mr-4 mt-1">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Exclusive Events</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        Get early access to workshops, seminars, and networking events.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-purple-600 rounded-full p-2 mr-4 mt-1">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 14l9-5-9-5-9 5 9 5z"/>
+                                        <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Learning Resources</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        Access to premium tutorials, code samples, and documentation.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-600 rounded-full p-2 mr-4 mt-1">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Community Support</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        Connect with like-minded developers and get help when you need it.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-red-600 rounded-full p-2 mr-4 mt-1">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Career Opportunities</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                        Job postings, internship opportunities, and career guidance.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                            Need Help?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Have questions about registration? We're here to help!
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <svg class="w-4 h-4 text-blue-600 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                                <a href="mailto:tousifwebwork@gmail.com" class="text-blue-600 dark:text-blue-400 hover:underline text-sm">
+                                    tousifwebwork@gmail.com
+                                </a>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-4 h-4 text-green-600 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                </svg>
+                                <a href="tel:+917776069948" class="text-green-600 dark:text-green-400 hover:underline text-sm">
+                                    +91 777 606 9948
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Display success message -->
+<% if (typeof message !== 'undefined' && message !== null) { %>
+    <div class="mb-6 p-4 bg-green-100 text-green-800 rounded-lg border border-green-300">
+        <h3 class="font-semibold text-lg mb-1 p-3 flex justify-center">Registration Successful!</h3>
+        <p class="p-2"><%= message %></p>
+    </div>
+<% } %>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Include Footer -->
+    <%- include('../partials/footer') %>
+
+    <script>
+        // Event prices
+        const eventPrices = {
+            'advanced-sql-workshop': 0,
+            'nodejs-express-masterclass': 499,
+            'database-security-summit': 999,
+            'web-development-networking': 0
+        };
+
+        // Team option styling
+        document.querySelectorAll('.team-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options
+                document.querySelectorAll('.team-option').forEach(opt => {
+                    opt.classList.remove('border-blue-500', 'bg-blue-50', 'dark:bg-blue-900/20');
+                    opt.classList.add('border-gray-300', 'dark:border-gray-600');
+                });
+                
+                // Add active class to clicked option
+                this.classList.remove('border-gray-300', 'dark:border-gray-600');
+                this.classList.add('border-blue-500', 'bg-blue-50', 'dark:bg-blue-900/20');
+                
+                // Check the radio button
+                this.querySelector('input[type="radio"]').checked = true;
+                
+                // Update team members section
+                updateTeamMembersSection();
+                updatePricing();
+            });
+        });
+
+        // Update team members section based on team size
+        function updateTeamMembersSection() {
+            const teamSize = parseInt(document.querySelector('input[name="teamSize"]:checked')?.value || 1);
+            const section = document.getElementById('teamMembersSection');
+            const membersList = document.getElementById('teamMembersList');
+            
+            if (teamSize > 1) {
+                section.classList.remove('hidden');
+                membersList.innerHTML = '';
+                
+                for (let i = 2; i <= teamSize; i++) {
+                    const memberDiv = document.createElement('div');
+                    memberDiv.innerHTML = `
+                        <input type="text" 
+                               name="member${i}" 
+                               placeholder="Team Member ${i} Name" 
+                               required
+                               class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 transition-colors duration-200">
+                    `;
+                    membersList.appendChild(memberDiv);
+                }
+            } else {
+                section.classList.add('hidden');
+            }
+        }
+
+        // Update pricing display
+        function updatePricing() {
+            const selectedEvent = document.querySelector('input[name="eventName"]:checked')?.value;
+            const teamSize = parseInt(document.querySelector('input[name="teamSize"]:checked')?.value || 1);
+            
+            if (selectedEvent) {
+                const basePrice = eventPrices[selectedEvent];
+                const totalPrice = basePrice * teamSize;
+                
+                const priceDisplay = document.getElementById('priceDisplay');
+                const totalPriceElement = document.getElementById('totalPrice');
+                
+                if (totalPrice > 0) {
+                    totalPriceElement.textContent = `₹${totalPrice}`;
+                    priceDisplay.classList.remove('hidden');
+                } else {
+                    totalPriceElement.textContent = 'Free';
+                    priceDisplay.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Event selection handlers
+        document.querySelectorAll('input[name="eventName"]').forEach(radio => {
+            radio.addEventListener('change', updatePricing);
+        });
+
+        document.querySelectorAll('input[name="teamSize"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                updateTeamMembersSection();
+                updatePricing();
+            });
+        });
+    </script>
+
+</body>
+</html>
